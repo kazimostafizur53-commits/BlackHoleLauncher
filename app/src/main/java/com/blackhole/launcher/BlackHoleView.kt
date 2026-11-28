@@ -31,7 +31,9 @@ class BlackHoleView(context: Context) : View(context) {
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val d = resources.displayMetrics.density
+        val density = resources.displayMetrics.density
+        val scale = minOf(width / (300f * density), height / (230f * density)).coerceAtLeast(0.5f)
+        val d = density * scale
         val cx = width / 2f
         val cy = height / 2f
 
