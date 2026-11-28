@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.hardware.Sensor
@@ -131,9 +133,9 @@ class MainActivity : Activity(), SensorEventListener {
         return makeLabel(title, 14f).apply {
             setPadding(dp(12), dp(13), dp(12), dp(13))
             background = GradientDrawable().apply {
-                setColor(Color.rgb(15, 15, 15))
-                setStroke(dp(1), Color.rgb(82, 82, 82))
-                cornerRadius = dp(16).toFloat()
+                setColor(Color.rgb(5, 5, 5))
+                setStroke(dp(1), Color.rgb(150, 150, 150))
+                cornerRadius = dp(22).toFloat()
             }
             isClickable = true
             isFocusable = true
@@ -154,7 +156,7 @@ class MainActivity : Activity(), SensorEventListener {
         currentScreen = Screen.HOME
 
         page = createPage()
-        page.addView(makeLabel("BLACK HOLE", 13f, Color.LTGRAY))
+        page.addView(makeLabel("BLACK HOLE", 14f, Color.WHITE).apply { letterSpacing = 0.28f; setPadding(0, dp(4), 0, dp(4)) })
 
         val clockView = makeLabel(formatNow("hh:mm a"), 36f).apply {
             setPadding(0, dp(8), 0, 0)
@@ -177,7 +179,7 @@ class MainActivity : Activity(), SensorEventListener {
             holeView,
             LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                dp(220)
+                dp(285)
             )
         )
 
@@ -438,7 +440,7 @@ class MainActivity : Activity(), SensorEventListener {
 
                     addView(
                         ImageView(this@MainActivity).apply {
-                            setImageDrawable(appInfo.loadIcon(packageManager))
+                            setImageDrawable(appInfo.loadIcon(packageManager).mutate().apply { colorFilter = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) }) })
                             contentDescription = appInfo.loadLabel(packageManager).toString()
                         },
                         LinearLayout.LayoutParams(dp(48), dp(48))
