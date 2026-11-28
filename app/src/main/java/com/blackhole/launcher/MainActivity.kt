@@ -179,7 +179,7 @@ class MainActivity : Activity(), SensorEventListener {
             holeView,
             LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                dp(285)
+                dp(330)
             )
         )
 
